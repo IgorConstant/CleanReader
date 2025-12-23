@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Clean Reader - Início{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="welcome-card">
+        <div class="welcome-icon">📚</div>
+        <h2>Leitura Limpa e Sem Distrações</h2>
+        <p class="welcome-text">
+            Insira a URL de qualquer notícia e leia sem anúncios ou paywalls.<br>
+            Mantemos sempre a <strong>fonte</strong> e o <strong>autor</strong> originais.
+        </p>
+        <button class="btn-primary" id="openModalBtn">
+            Começar a Ler
+        </button>
+
+        <div class="features">
+            <div class="feature">
+                <span class="feature-icon">👁️</span>
+                <span>Design amigável aos olhos</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">🌓</span>
+                <span>Modo claro/escuro</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">✨</span>
+                <span>Sem anúncios ou pop-ups</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para inserir URL -->
+<div class="modal" id="urlModal">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-content">
+        <button class="modal-close" id="closeModalBtn">&times;</button>
+        <h3>Inserir URL da Notícia</h3>
+        <form id="extractForm">
+            <div class="input-group">
+                <label for="urlInput">Cole o link do artigo:</label>
+                <input type="url" id="urlInput" name="url" placeholder="https://exemplo.com/noticia" required
+                    autocomplete="off">
+                <span class="input-hint">Experimente com links de G1, Folha, UOL, etc.</span>
+            </div>
+            <div id="errorMessage" class="error-message"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="cancelBtn">Cancelar</button>
+                <button type="submit" class="btn-primary" id="extractBtn">
+                    <span class="btn-text">Extrair Conteúdo</span>
+                    <span class="btn-loader" style="display: none;">⏳</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/index.js') }}"></script>
+{% endblock %}

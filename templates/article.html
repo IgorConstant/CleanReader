@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Artigo - Clean Reader{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="article-controls">
+        <a href="{{ url_for('index') }}" class="btn-secondary">
+            ← Nova Leitura
+        </a>
+        <div class="article-actions">
+            <button class="btn-icon" id="increaseFontBtn" title="Aumentar fonte">A+</button>
+            <button class="btn-icon" id="decreaseFontBtn" title="Diminuir fonte">A-</button>
+        </div>
+    </div>
+
+    <article class="article-content" id="articleContainer">
+        <div class="article-header">
+            <h1 class="article-title" id="articleTitle"></h1>
+            <div class="article-meta">
+                <span class="article-author" id="articleAuthor"></span>
+                <span class="separator">•</span>
+                <span class="article-date" id="articleDate"></span>
+                <span class="separator">•</span>
+                <a href="#" class="article-source" id="articleSource" target="_blank"></a>
+            </div>
+        </div>
+
+        <div class="article-image" id="articleImageContainer" style="display: none;">
+            <img id="articleImage" alt="">
+        </div>
+
+        <div class="article-text" id="articleText"></div>
+    </article>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/article.js') }}"></script>
+{% endblock %}
